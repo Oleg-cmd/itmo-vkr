@@ -1,0 +1,92 @@
+export const ErrorCodes = {
+  // Auth
+  AUTH_FIT_INVALID: 'AUTH_FIT_INVALID',
+  AUTH_TENANT_MISSING: 'AUTH_TENANT_MISSING',
+
+  // Tenant
+  TENANT_NOT_FOUND: 'TENANT_NOT_FOUND',
+  TENANT_ALREADY_EXISTS: 'TENANT_ALREADY_EXISTS',
+
+  // Directory (Catalog)
+  DIRECTORY_NOT_FOUND: 'DIRECTORY_NOT_FOUND',
+  DIRECTORY_ALREADY_EXISTS: 'DIRECTORY_ALREADY_EXISTS',
+  DIRECTORY_LIMIT_EXCEEDED: 'DIRECTORY_LIMIT_EXCEEDED',
+  DIRECTORY_PROTECTED: 'DIRECTORY_PROTECTED',
+
+  // Field
+  FIELD_NOT_FOUND: 'FIELD_NOT_FOUND',
+  FIELD_ALREADY_EXISTS: 'FIELD_ALREADY_EXISTS',
+  FIELD_TYPE_INVALID: 'FIELD_TYPE_INVALID',
+  FIELD_LIMIT_EXCEEDED: 'FIELD_LIMIT_EXCEEDED',
+  FIELD_PROTECTED: 'FIELD_PROTECTED',
+
+  // Record (CRM)
+  RECORD_NOT_FOUND: 'RECORD_NOT_FOUND',
+
+  // Validation / Identifiers
+  VALIDATION_ERROR: 'VALIDATION_ERROR',
+  IDENTIFIER_INVALID: 'IDENTIFIER_INVALID',
+  IDENTIFIER_RESERVED: 'IDENTIFIER_RESERVED',
+
+  // Relations
+  RELATION_NOT_FOUND: 'RELATION_NOT_FOUND',
+  RELATION_ALREADY_EXISTS: 'RELATION_ALREADY_EXISTS',
+
+  // Comments
+  COMMENT_NOT_FOUND: 'COMMENT_NOT_FOUND',
+  COMMENT_FORBIDDEN: 'COMMENT_FORBIDDEN',
+
+  // Migration
+  MIGRATION_LEGACY_UNAVAILABLE: 'MIGRATION_LEGACY_UNAVAILABLE',
+  MIGRATION_CLIENT_NOT_FOUND: 'MIGRATION_CLIENT_NOT_FOUND',
+
+  // Internal
+  INTERNAL_ERROR: 'INTERNAL_ERROR',
+} as const;
+
+export type ErrorCode = (typeof ErrorCodes)[keyof typeof ErrorCodes];
+
+// Maps error code to HTTP status code
+export function errorCodeToHttpStatus(code: string): number {
+  switch (code) {
+    case ErrorCodes.AUTH_FIT_INVALID:
+    case ErrorCodes.AUTH_TENANT_MISSING:
+      return 401;
+
+    case ErrorCodes.TENANT_NOT_FOUND:
+    case ErrorCodes.DIRECTORY_NOT_FOUND:
+    case ErrorCodes.FIELD_NOT_FOUND:
+    case ErrorCodes.RECORD_NOT_FOUND:
+    case ErrorCodes.RELATION_NOT_FOUND:
+    case ErrorCodes.COMMENT_NOT_FOUND:
+      return 404;
+
+    case ErrorCodes.COMMENT_FORBIDDEN:
+      return 403;
+
+    case ErrorCodes.MIGRATION_LEGACY_UNAVAILABLE:
+      return 503;
+
+    case ErrorCodes.MIGRATION_CLIENT_NOT_FOUND:
+      return 404;
+
+    case ErrorCodes.TENANT_ALREADY_EXISTS:
+    case ErrorCodes.DIRECTORY_ALREADY_EXISTS:
+    case ErrorCodes.FIELD_ALREADY_EXISTS:
+    case ErrorCodes.RELATION_ALREADY_EXISTS:
+      return 409;
+
+    case ErrorCodes.VALIDATION_ERROR:
+    case ErrorCodes.IDENTIFIER_INVALID:
+    case ErrorCodes.IDENTIFIER_RESERVED:
+    case ErrorCodes.FIELD_TYPE_INVALID:
+    case ErrorCodes.DIRECTORY_LIMIT_EXCEEDED:
+    case ErrorCodes.FIELD_LIMIT_EXCEEDED:
+    case ErrorCodes.DIRECTORY_PROTECTED:
+    case ErrorCodes.FIELD_PROTECTED:
+      return 400;
+
+    default:
+      return 500;
+  }
+}

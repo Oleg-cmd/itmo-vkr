@@ -1,0 +1,43 @@
+# === macOS / системные ===
+.DS_Store
+Thumbs.db
+
+# === Node.js / сборка ===
+node_modules/
+dist/
+build/
+coverage/
+*.js.map
+*.tsbuildinfo
+
+# === Окружение ===
+.env
+.env.local
+.env.*.local
+
+# === IDE и редакторы ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# === Локальные данные / логи ===
+postgres-data/
+*.log
+logs/
+
+.claude/
+.serena/
+CLAUDE.md
+PLAN.md
+
+docs/
+itmo/
+typists/
+
+old/
+docs
+
+# === Бенчмарки (локальные данные) ===
+tests/benchmark/
